@@ -38,6 +38,13 @@ export function Footer({ onNavigate }: FooterProps) {
           </button>
           <button
             type="button"
+            onClick={() => onNavigate('stem')}
+            className="hover:text-slate-900 whitespace-nowrap"
+          >
+            STEM Voli
+          </button>
+          <button
+            type="button"
             onClick={() => onNavigate('animasi3d')}
             className="hover:text-slate-900 whitespace-nowrap"
           >

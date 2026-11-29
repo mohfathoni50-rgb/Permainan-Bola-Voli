@@ -3,9 +3,11 @@ import {
   CAPAIAN_PEMBELAJARAN,
   LEARNING_OBJECTIVES,
   PANCASILA_PROFILES,
+  VOICE_SCRIPTS,
   type SectionId,
   type TechniqueId,
 } from '../data/volleyballData';
+import { CokiNarratorBar } from './CokiNarratorBar';
 
 interface TujuanSectionProps {
   onNavigate: (section: SectionId) => void;
@@ -41,6 +43,13 @@ export function TujuanSection({
             </span>
           </div>
         </div>
+
+        <CokiNarratorBar
+          title="Narasi Tujuan Pembelajaran"
+          subtitle="Dengarkan pengantar Capaian & Tujuan Pembelajaran Bola Voli SMPN 3 Balung"
+          script={VOICE_SCRIPTS.tujuan}
+          mode="tujuan"
+        />
 
         {/* Capaian Pembelajaran (CP) Card */}
         <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">

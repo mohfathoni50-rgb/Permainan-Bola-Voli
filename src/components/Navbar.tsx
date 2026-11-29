@@ -12,6 +12,7 @@ const NAV_ITEMS: { id: SectionId; label: string }[] = [
   { id: 'beranda', label: 'Beranda' },
   { id: 'tujuan', label: 'Tujuan' },
   { id: 'materi', label: 'Materi' },
+  { id: 'stem', label: 'STEM Voli' },
   { id: 'animasi3d', label: 'Animasi 3D' },
   { id: 'evaluasi', label: 'Evaluasi' },
 ];
@@ -26,8 +27,16 @@ export function Navbar({ activeSection, onNavigate, progressPercent }: NavbarPro
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Brand Title (single line, no subtitle/chip) */}
+      {/* Slim top-right developer attribution strip on narrow mobile screens */}
+      <div className="border-b border-slate-100 bg-slate-50 px-4 py-1 text-right sm:hidden">
+        <p className="text-[10px] font-bold text-slate-900 truncate">
+          by MOHAMMAD RIFQI ZAHID FATHONI, S.Pd ·{' '}
+          <span className="text-blue-700">SMPN 3 BALUNG</span>
+        </p>
+      </div>
+
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+        {/* Zone 1: Brand Title */}
         <button
           type="button"
           onClick={() => handleSelect('beranda')}
@@ -64,15 +73,16 @@ export function Navbar({ activeSection, onNavigate, progressPercent }: NavbarPro
           })}
         </nav>
 
-        {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
+        {/* Zone 3: Top-right Developer Credit & School + Mobile Menu Trigger */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => handleSelect('animasi3d')}
-            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-          >
-            Buka Studio 3D · <span className="ml-1 tabular-nums">{progressPercent}%</span>
-          </button>
+          <div className="hidden sm:block text-right leading-tight">
+            <p className="text-xs font-bold tracking-tight text-slate-900 whitespace-nowrap">
+              by MOHAMMAD RIFQI ZAHID FATHONI, S.Pd
+            </p>
+            <p className="text-[11px] font-semibold text-blue-700 whitespace-nowrap">
+              SMPN 3 BALUNG · Progres {progressPercent}%
+            </p>
+          </div>
 
           <button
             type="button"

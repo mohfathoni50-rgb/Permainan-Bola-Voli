@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Box, ClipboardCheck, Compass, Play } from 'lucide-react';
+import { ArrowRight, Box, Play } from 'lucide-react';
 import { LEARNING_OBJECTIVES, type SectionId } from '../data/volleyballData';
 
 interface HeroSectionProps {
@@ -96,8 +96,8 @@ export function HeroSection({
           <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 lg:col-span-6 min-h-[280px] sm:min-h-[360px]">
             {!imgError ? (
               <img
-                src="/src/assets/images/hero_volleyball_action_1795919527182.jpg"
-                alt="Siswa SMP bermain bola voli di dalam gedung olahraga dengan bola di atas net"
+                src="/src/assets/images/hero_smpn3_balung_1795923219058.jpg"
+                alt="Siswa-siswi SMPN 3 Balung bermain bola voli di dalam gedung olahraga sekolah"
                 referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}
                 className="h-full w-full object-cover lg:h-full"
@@ -147,7 +147,7 @@ export function HeroSection({
             </button>
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {LEARNING_OBJECTIVES.map((obj) => (
               <div
                 key={obj.code}
@@ -166,30 +166,6 @@ export function HeroSection({
                 </div>
               </div>
             ))}
-
-            {/* Quick Jump Action Card */}
-            <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-900 p-5 text-white">
-              <div>
-                <div className="flex items-center gap-2 text-xs font-medium text-orange-300">
-                  <Compass className="h-4 w-4" aria-hidden="true" />
-                  <span>Akses Cepat Evaluasi</span>
-                </div>
-                <h3 className="mt-2 font-display text-base font-bold">
-                  Uji Pemahaman Materi
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
-                  Selesaikan 10 soal pilihan ganda dengan pembahasan langsung untuk mengukur penguasaan materi.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('evaluasi')}
-                className="mt-4 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
-              >
-                <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
-                Mulai Kuis Sekarang
-              </button>
-            </div>
           </div>
         </div>
       </div>

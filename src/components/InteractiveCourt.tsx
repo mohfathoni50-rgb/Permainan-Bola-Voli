@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { RotateCw, RotateCcw, CheckCircle2 } from 'lucide-react';
-import { BASIC_RULES, COURT_ZONES } from '../data/volleyballData';
+import { BASIC_RULES, COURT_ZONES, VOICE_SCRIPTS } from '../data/volleyballData';
 import {
   INITIAL_COURT_ROTATION,
   rotateCourtPositions,
   type CourtRotationState,
 } from '../utils/volleyballLogic';
+import { CokiNarratorBar } from './CokiNarratorBar';
 
 interface InteractiveCourtProps {
   inspectedZones: string[];
@@ -50,6 +51,13 @@ export function InteractiveCourt({ inspectedZones, onInspectZone }: InteractiveC
 
   return (
     <div className="space-y-10">
+      <CokiNarratorBar
+        title="Narasi Materi Peraturan & Lapangan"
+        subtitle="Penjelasan interaktif peraturan permainan bola voli & rotasi SMPN 3 Balung"
+        script={VOICE_SCRIPTS.materi}
+        mode="materi"
+      />
+
       {/* Peraturan Dasar Section */}
       <div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">

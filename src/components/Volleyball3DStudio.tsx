@@ -11,11 +11,12 @@ import {
   RotateCcw,
   Route,
 } from 'lucide-react';
-import { TECHNIQUES, type TechniqueId } from '../data/volleyballData';
+import { TECHNIQUES, VOICE_SCRIPTS, type TechniqueId } from '../data/volleyballData';
 import {
   getAnimationPoseAtTime,
   getTrajectorySamples,
 } from '../utils/volleyballLogic';
+import { CokiNarratorBar } from './CokiNarratorBar';
 import {
   applyPoseToAthlete,
   buildAthleteRig,
@@ -232,20 +233,38 @@ export function Volleyball3DStudio({
     const { courtGroup, netAssembly } = buildCourtAndNet(maxAnisotropy);
     scene.add(courtGroup);
 
-    // Athlete Rig
-    const athlete = buildAthleteRig(maxAnisotropy);
+    // Athlete Rigs (Pemain 1 #8 & Pemain 2 #3 SMPN 3 Balung)
+    const athlete = buildAthleteRig(maxAnisotropy, '8');
     scene.add(athlete.root);
 
-    // Volleyball + Contact Highlight Ring
+    const partnerAthlete = buildAthleteRig(maxAnisotropy, '3');
+    partnerAthlete.root.visible = false;
+    scene.add(partnerAthlete.root);
+
+    // Volleyball + Ground Shadow + Contact Highlight Ring
     const ballMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       map: createVolleyballTexture(maxAnisotropy),
       roughness: 0.36,
       metalness: 0.04,
     });
-    const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(0.105, 24, 18), ballMat);
+    const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(0.105, 28, 20), ballMat);
     ballMesh.castShadow = true;
     scene.add(ballMesh);
+
+    const ballShadowMat = new THREE.MeshBasicMaterial({
+      color: 0x0f172a,
+      transparent: true,
+      opacity: 0.28,
+      depthWrite: false,
+    });
+    const ballShadow = new THREE.Mesh(
+      new THREE.CircleGeometry(0.14, 24),
+      ballShadowMat
+    );
+    ballShadow.rotation.x = -Math.PI / 2;
+    ballShadow.position.y = 0.024;
+    scene.add(ballShadow);
 
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0xf97316,
@@ -325,10 +344,22 @@ export function Volleyball3DStudio({
       }
 
       const pose = getAnimationPoseAtTime(st.technique, st.progress);
-      applyPoseToAthlete(athlete, pose);
+      applyPoseToAthlete(athlete, pose, partnerAthlete);
 
       ballMesh.position.set(pose.ball.x, pose.ball.y, pose.ball.z);
       ballMesh.rotation.x = pose.ball.spinX;
+      ballMesh.rotation.z = pose.ball.spinX * 0.12;
+      const squashAmt = pose.ball.squash * 0.16;
+      ballMesh.scale.set(
+        1 + squashAmt * 0.72,
+        1 - squashAmt,
+        1 + squashAmt * 0.72
+      );
+
+      ballShadow.position.set(pose.ball.x, 0.024, pose.ball.z);
+      const bShadowScale = Math.max(0.45, 1.15 - pose.ball.y * 0.18);
+      ballShadow.scale.set(bShadowScale, bShadowScale, 1);
+      ballShadowMat.opacity = Math.max(0.08, 0.34 - pose.ball.y * 0.07);
 
       contactRing.position.copy(ballMesh.position);
       contactRing.lookAt(camera.position);
@@ -476,7 +507,7 @@ export function Volleyball3DStudio({
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-medium text-blue-700">
-              Studio Animasi 3D · Putar 360° &amp; Gerak Lambat
+              Studio Animasi 3D SMPN 3 Balung · Putar 360° &amp; Gerak Lambat
             </p>
             <h2
               id="studio3d-heading"
@@ -712,8 +743,23 @@ export function Volleyball3DStudio({
           </div>
         </div>
 
+        {/* Audio Penjelasan Gaya Presenter Coki Sitohang (di luar viewport WebGL) */}
+        <div className="mt-4">
+          <CokiNarratorBar
+            compact
+            title={`Penjelasan Audio 3D · ${activeTech.title}`}
+            subtitle={
+              currentPose.partner.visible
+                ? 'Simulasi 2 Pemain SMPN 3 Balung (#8 & #3)'
+                : 'Simulasi Servis Tunggal SMPN 3 Balung (#8)'
+            }
+            script={VOICE_SCRIPTS.techniques[selectedTechnique]}
+            mode={`animasi3d-${selectedTechnique}`}
+          />
+        </div>
+
         {/* Synchronized Biomechanical Phase Summary Strip Under 3D Viewport */}
-        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
           {activeTech.phases.map((phase, idx) => {
             const isActivePhase = currentPose.phaseIndex === idx;
             return (

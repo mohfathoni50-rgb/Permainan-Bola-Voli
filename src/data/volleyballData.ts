@@ -1,4 +1,4 @@
-export type SectionId = 'beranda' | 'tujuan' | 'materi' | 'animasi3d' | 'evaluasi';
+export type SectionId = 'beranda' | 'tujuan' | 'materi' | 'stem' | 'animasi3d' | 'evaluasi';
 
 export type TechniqueId =
   | 'passing-bawah'
@@ -123,9 +123,9 @@ export const LEARNING_OBJECTIVES: LearningObjective[] = [
     focus: 'Evaluasi & Karakter',
     title: 'Mengevaluasi Penguasaan Materi & Sportivitas',
     description:
-      'Mengukur ketuntasan pemahaman konsep dan teknik dasar permainan bola voli melalui kuis interaktif serta menerapkannya dengan sikap sportif.',
+      'Mengukur ketuntasan pemahaman konsep dan teknik dasar permainan bola voli melalui 5 soal kuis interaktif serta menerapkannya dengan sikap sportif.',
     indicators: [
-      'Mencapai ketuntasan minimal 75% pada kuis evaluasi materi bola voli Kelas VIII.',
+      'Mencapai ketuntasan minimal 75% pada 5 soal evaluasi materi bola voli Kelas VIII SMPN 3 Balung.',
       'Merefleksikan pentingnya komunikasi tim, kejujuran terhadap aturan, dan kerja sama.',
     ],
     targetSection: 'evaluasi',
@@ -301,29 +301,29 @@ export const TECHNIQUES: TechniqueItem[] = [
     shortTitle: 'Passing Bawah',
     category: 'Bertahan & Umpan',
     difficulty: 'Dasar',
-    image: '/src/assets/images/tech_passing_bawah_1795919527132.jpg',
-    imageAlt: 'Ilustrasi teknik dasar passing bawah bola voli',
+    image: '/src/assets/images/tech_pb_smpn3_balung_1795923217922.jpg',
+    imageAlt: 'Ilustrasi latihan passing bawah berpasangan 2 orang siswa SMPN 3 Balung',
     summary:
-      'Teknik menerima servis dan menahan serangan smash lawan menggunakan kedua lengan bawah yang dirapatkan lurus.',
-    purpose: 'Menstabilkan bola pertama dan mengarahkannya tepat kepada pengumpan (tosser).',
+      'Teknik menerima servis dan menahan serangan smash lawan menggunakan kedua lengan bawah yang dirapatkan lurus, lalu mengarahkannya kepada rekan pengumpan.',
+    purpose: 'Menstabilkan bola pertama dan mengumpankannya akurat ke posisi pengumpan (tosser).',
     phases: [
       {
         name: '1. Sikap Persiapan',
         timeRange: [0, 0.35],
-        summary: 'Berdiri selebar bahu, kedua lutut ditekuk (kuda-kuda rendah), badan condong ke depan, pandangan fokus pada arah datangnya bola.',
+        summary: 'Berdiri selebar bahu, kedua lutut ditekuk (kuda-kuda rendah), badan condong ke depan, sementara rekan pengumpan bersiap di area depan net.',
         keyCue: 'Lutut ditekuk 45°, tumit sedikit terangkat agar siap bergerak.',
       },
       {
         name: '2. Pelaksanaan & Perkenaan',
         timeRange: [0.35, 0.68],
-        summary: 'Rapatkan dan luruskan kedua lengan di depan badan, ibu jari sejajar. Ayunkan lengan dari bahu dan kenakan bola pada bagian datar lengan bawah di atas pergelangan tangan.',
+        summary: 'Rapatkan dan luruskan kedua lengan di depan badan, ibu jari sejajar. Ayunkan lengan dari bahu dan kenakan bola pada lengan bawah di atas pergelangan tangan.',
         keyCue: 'Siku terkunci lurus, dorongan berasal dari ekstensi lutut & bahu.',
       },
       {
         name: '3. Gerak Lanjutan',
         timeRange: [0.68, 1],
-        summary: 'Lengan mengikuti arah pantulan bola tidak lebih tinggi dari bahu, tungkai diluruskan perlahan, lalu kembali ke posisi siap.',
-        keyCue: 'Ayunan lengan berhenti setinggi bahu agar bola tidak melambung ke belakang.',
+        summary: 'Bola melambung terkontrol menuju rekan pengumpan di depan net; lengan berhenti tidak lebih tinggi dari bahu dan kaki kembali siap.',
+        keyCue: 'Arahkan pantulan tepat ke jangkauan rekan pengumpan (tosser).',
       },
     ],
     commonMistakes: [
@@ -339,24 +339,31 @@ export const TECHNIQUES: TechniqueItem[] = [
     hotspots: [
       {
         id: 'pb-1',
-        xPercent: 63,
-        yPercent: 29,
+        xPercent: 49,
+        yPercent: 48,
         label: 'Titik Perkenaan Bola',
         detail: 'Bola mengenai bidang datar lengan bawah (di atas pergelangan tangan), bukan kepalan jari.',
       },
       {
         id: 'pb-2',
-        xPercent: 56,
-        yPercent: 36,
+        xPercent: 40,
+        yPercent: 54,
         label: 'Lengan Lurus Terkunci',
         detail: 'Kedua siku lurus dan rapat sehingga membentuk papan pantul yang stabil.',
       },
       {
         id: 'pb-3',
-        xPercent: 34,
-        yPercent: 69,
+        xPercent: 25,
+        yPercent: 71,
         label: 'Kuda-Kuda Lutut Ditekuk',
         detail: 'Tekukan lutut memberi tenaga dorong ke atas depan sekaligus menjaga keseimbangan.',
+      },
+      {
+        id: 'pb-4',
+        xPercent: 80,
+        yPercent: 42,
+        label: 'Rekan Penerima Umpan',
+        detail: 'Pemain kedua di dekat net bersiap menyambut bola hasil passing bawah untuk serangan.',
       },
     ],
   },
@@ -366,29 +373,29 @@ export const TECHNIQUES: TechniqueItem[] = [
     shortTitle: 'Passing Atas',
     category: 'Bertahan & Umpan',
     difficulty: 'Dasar',
-    image: '/src/assets/images/tech_passing_atas_1795919527155.jpg',
-    imageAlt: 'Ilustrasi teknik dasar passing atas bola voli',
+    image: '/src/assets/images/tech_pa_smpn3_balung_1795923219639.jpg',
+    imageAlt: 'Ilustrasi latihan passing atas 2 orang siswa SMPN 3 Balung',
     summary:
-      'Teknik mengumpan bola melambung di atas kepala menggunakan ruas-ruas jari kedua tangan yang terbuka membentuk mangkuk.',
-    purpose: 'Memberikan umpan akurat dan halus kepada spiker untuk melakukan smash.',
+      'Teknik mengumpan bola melambung di atas kepala menggunakan ruas-ruas jari yang terbuka membentuk mangkuk agar rekan penyerang siap melakukan smash.',
+    purpose: 'Memberikan umpan akurat dan halus kepada rekan spiker untuk melakukan smash.',
     phases: [
       {
         name: '1. Sikap Persiapan',
         timeRange: [0, 0.35],
-        summary: 'Posisikan tubuh tepat di bawah lintasan bola, lutut sedikit ditekuk, kedua tangan diangkat di atas dahi dengan siku membuka ke samping.',
+        summary: 'Pengumpan berada tepat di bawah bola dengan lutut ditekuk dan jari membentuk mangkuk di atas dahi, sementara rekan spiker bersiap mengambil awalan.',
         keyCue: 'Ibu jari dan telunjuk membentuk segitiga terbuka di atas dahi.',
       },
       {
         name: '2. Pelaksanaan & Perkenaan',
         timeRange: [0.35, 0.68],
-        summary: 'Terima bola dengan seluruh ruas jari yang lentur (bukan telapak tangan), lalu dorong ke atas depan dengan meluruskan siku serta lutut secara serempak.',
-        keyCue: 'Pantulan singkat & elastis oleh ujung jari, bukan ditangkap/didorong lama.',
+        summary: 'Terima bola dengan seluruh ruas jari yang lentur (bukan telapak tangan), lalu dorong melambung ke depan kiri menuju area serangan spiker.',
+        keyCue: 'Pantulan singkat & elastis oleh ujung jari, bukan ditangkap lama.',
       },
       {
         name: '3. Gerak Lanjutan',
         timeRange: [0.68, 1],
-        summary: 'Kedua lengan dan jari terentang mengarah ke sasaran umpan, tumit sedikit terangkat, lalu segera bersiap mengawal serangan.',
-        keyCue: 'Pertahankan pandangan pada arah umpan hingga bola diterima spiker.',
+        summary: 'Kedua lengan terentang mengikuti arah umpan menuju rekan penyerang yang melompat menyambut bola di dekat net.',
+        keyCue: 'Jaga akurasi ketinggian umpan agar mudah dijangkau rekan spiker.',
       },
     ],
     commonMistakes: [
@@ -404,24 +411,24 @@ export const TECHNIQUES: TechniqueItem[] = [
     hotspots: [
       {
         id: 'pa-1',
-        xPercent: 52,
-        yPercent: 18,
+        xPercent: 73,
+        yPercent: 23,
         label: 'Jari Membentuk Mangkuk',
         detail: 'Jari-jari terbuka lentur menerima bagian bawah-belakang bola tepat di atas dahi.',
       },
       {
         id: 'pa-2',
-        xPercent: 60,
-        yPercent: 34,
+        xPercent: 66,
+        yPercent: 36,
         label: 'Siku Membuka Seimbang',
         detail: 'Siku sedikit mengarah ke luar dan depan untuk menghasilkan dorongan presisi.',
       },
       {
         id: 'pa-3',
-        xPercent: 49,
-        yPercent: 74,
-        label: 'Keseimbangan Kaki',
-        detail: 'Kaki dibuka selebar bahu dengan lutut memegas mengikuti irama dorongan tangan.',
+        xPercent: 25,
+        yPercent: 56,
+        label: 'Rekan Siap Menyerang',
+        detail: 'Spiker kedua bersiap di zona serang untuk menyambut umpan passing atas.',
       },
     ],
   },
@@ -431,10 +438,10 @@ export const TECHNIQUES: TechniqueItem[] = [
     shortTitle: 'Servis Bawah',
     category: 'Pembuka Serangan',
     difficulty: 'Dasar',
-    image: '/src/assets/images/tech_servis_atas_1795919528285.jpg',
-    imageAlt: 'Ilustrasi posisi persiapan servis permainan bola voli',
+    image: '/src/assets/images/tech_sb_smpn3_balung_1795923219486.jpg',
+    imageAlt: 'Ilustrasi teknik servis bawah siswa SMPN 3 Balung di belakang garis akhir',
     summary:
-      'Pukulan pembuka permainan dari belakang garis akhir dengan mengayunkan lengan dari bawah ke atas depan untuk pemula dan akurasi.',
+      'Pukulan pembuka permainan dari belakang garis akhir dengan mengayunkan lengan dari bawah ke atas depan untuk akurasi dan konsistensi.',
     purpose: 'Menyeberangkan bola melewati net ke area lawan secara konsisten dan terarah.',
     phases: [
       {
@@ -469,17 +476,24 @@ export const TECHNIQUES: TechniqueItem[] = [
     hotspots: [
       {
         id: 'sb-1',
-        xPercent: 45,
-        yPercent: 28,
-        label: 'Fokus Area Sasaran',
-        detail: 'Arahkan pandangan ke zona kosong di lapangan lawan sebelum melepas lambungan.',
+        xPercent: 67,
+        yPercent: 42,
+        label: 'Lambungan Rendah Bola',
+        detail: 'Bola dipegang dan dilepas perlahan setinggi pinggang tepat di depan lengan pemukul.',
       },
       {
         id: 'sb-2',
-        xPercent: 60,
-        yPercent: 54,
-        label: 'Posisi Siap Melangkah',
-        detail: 'Kaki berlawanan dengan tangan pemukul berada di depan untuk menjaga stabilitas.',
+        xPercent: 30,
+        yPercent: 28,
+        label: 'Ayunan Lengan Lurus',
+        detail: 'Lengan kanan ditarik lurus ke belakang lalu diayun kuat memukul bagian bawah bola.',
+      },
+      {
+        id: 'sb-3',
+        xPercent: 48,
+        yPercent: 80,
+        label: 'Kaki di Belakang Garis',
+        detail: 'Kaki berlawanan berada di depan dan bebas dari garis akhir saat servis.',
       },
     ],
   },
@@ -489,8 +503,8 @@ export const TECHNIQUES: TechniqueItem[] = [
     shortTitle: 'Servis Atas',
     category: 'Pembuka Serangan',
     difficulty: 'Menengah',
-    image: '/src/assets/images/tech_servis_atas_1795919528285.jpg',
-    imageAlt: 'Ilustrasi teknik servis atas bola voli',
+    image: '/src/assets/images/tech_sa_smpn3_balung_1795923221047.jpg',
+    imageAlt: 'Ilustrasi teknik servis atas siswa SMPN 3 Balung',
     summary:
       'Servis dengan melambungkan bola di atas kepala lalu memukulnya menggunakan telapak tangan terbuka agar bola melaju cepat dan menukik.',
     purpose: 'Menekan pertahanan penerima servis lawan sejak awal reli.',
@@ -527,24 +541,24 @@ export const TECHNIQUES: TechniqueItem[] = [
     hotspots: [
       {
         id: 'sa-1',
-        xPercent: 40,
-        yPercent: 20,
-        label: 'Lambungan Bola Ideal',
-        detail: 'Bola dilambungkan ±60 cm di atas depan bahu tangan pemukul.',
+        xPercent: 61,
+        yPercent: 14,
+        label: 'Titik Pukul Tertinggi',
+        detail: 'Bola dipukul di titik jangkauan tertinggi di atas depan bahu dengan telapak terbuka.',
       },
       {
         id: 'sa-2',
-        xPercent: 66,
-        yPercent: 24,
-        label: 'Tarikan Lengan Pemukul',
+        xPercent: 36,
+        yPercent: 32,
+        label: 'Tarikan Lengan & Bahu',
         detail: 'Siku ditarik tinggi ke belakang telinga sebelum lecutan cepat ke depan.',
       },
       {
         id: 'sa-3',
-        xPercent: 59,
+        xPercent: 48,
         yPercent: 80,
-        label: 'Posisi Kaki di Belakang Garis',
-        detail: 'Kedua kaki bebas garis akhir hingga momen kontak bola terjadi.',
+        label: 'Posisi Kaki Belakang Garis',
+        detail: 'Kedua kaki bebas dari garis akhir hingga momen kontak bola terjadi.',
       },
     ],
   },
@@ -554,17 +568,17 @@ export const TECHNIQUES: TechniqueItem[] = [
     shortTitle: 'Smash',
     category: 'Serangan & Net',
     difficulty: 'Lanjutan',
-    image: '/src/assets/images/tech_smash_spike_1795919528651.jpg',
-    imageAlt: 'Ilustrasi teknik smash atau spike bola voli di atas net',
+    image: '/src/assets/images/tech_smash_smpn3_balung_1795923222305.jpg',
+    imageAlt: 'Ilustrasi kombinasi pengumpan dan penyerang smash 2 orang siswa SMPN 3 Balung',
     summary:
-      'Serangan utama dengan awalan langkah, tolakan lompat vertikal setinggi mungkin, dan pukulan keras menukik melewati atas net.',
-    purpose: 'Menghasilkan poin langsung dengan menjatuhkan bola secara cepat di bidang permainan lawan.',
+      'Serangan utama hasil kerja sama 2 pemain: pengumpan (tosser) melambungkan umpan ideal ke dekat net, lalu penyerang (spiker) melompat dan memukul bola tajam menukik.',
+    purpose: 'Menghasilkan poin langsung melalui kerja sama umpan dan pukulan keras di atas net.',
     phases: [
       {
-        name: '1. Awalan & Tolakan',
+        name: '1. Umpan Tosser & Awalan',
         timeRange: [0, 0.38],
-        summary: 'Lakukan 2–3 langkah awalan mempercepat gerak mendekati net, ayunkan kedua lengan ke belakang, lalu hentakkan kedua kaki bersama-sama melompat vertikal.',
-        keyCue: 'Langkah terakhir lebar dan mengunci tumit untuk mengubah laju horizontal menjadi lompatan vertikal.',
+        summary: 'Pengumpan (tosser) mengangkat bola melambung ke depan net sementara penyerang (spiker) melakukan 2–3 langkah awalan dan tolakan dua kaki vertikal.',
+        keyCue: 'Langkah terakhir lebar mengunci tumit bersamaan dengan melambungnya umpan.',
       },
       {
         name: '2. Melayang & Pukulan',
@@ -575,7 +589,7 @@ export const TECHNIQUES: TechniqueItem[] = [
       {
         name: '3. Pendaratan Aman',
         timeRange: [0.7, 1],
-        summary: 'Mendarat dengan kedua ujung kaki secara bersamaan sambil mengeperkan lutut (flexi) untuk meredam benturan sendi dan tidak menyentuh net.',
+        summary: 'Mendarat dengan kedua ujung kaki secara bersamaan sambil mengeperkan lutut (flexi) sementara rekan pengumpan bersiap menjaga pertahanan.',
         keyCue: 'Lutut mengeper saat mendarat mencegah cedera pergelangan dan lutut.',
       },
     ],
@@ -592,24 +606,24 @@ export const TECHNIQUES: TechniqueItem[] = [
     hotspots: [
       {
         id: 'sm-1',
-        xPercent: 69,
-        yPercent: 18,
+        xPercent: 62,
+        yPercent: 12,
         label: 'Titik Pukul Tertinggi',
         detail: 'Telapak tangan terbuka memukul bagian atas-belakang bola agar menukik tajam.',
       },
       {
         id: 'sm-2',
-        xPercent: 39,
-        yPercent: 34,
-        label: 'Lengan Keseimbangan',
-        detail: 'Lengan kiri mengimbangi putaran bahu dan turun saat lengan kanan memukul.',
+        xPercent: 83,
+        yPercent: 46,
+        label: 'Lengan & Lompatan',
+        detail: 'Lengan kiri mengimbangi putaran bahu dan lutut ditekuk lentur saat melayang.',
       },
       {
         id: 'sm-3',
-        xPercent: 36,
-        yPercent: 66,
-        label: 'Posisi Kaki di Udara',
-        detail: 'Lutut sedikit ditekuk di udara untuk memberi daya ledak busur punggung.',
+        xPercent: 22,
+        yPercent: 68,
+        label: 'Pengumpan (Tosser)',
+        detail: 'Rekan pengumpan melepaskan umpan akurat lalu bersiaga menjaga pantulan bola.',
       },
     ],
   },
@@ -619,35 +633,35 @@ export const TECHNIQUES: TechniqueItem[] = [
     shortTitle: 'Bendungan',
     category: 'Serangan & Net',
     difficulty: 'Lanjutan',
-    image: '/src/assets/images/tech_block_net_1795919528439.jpg',
-    imageAlt: 'Ilustrasi teknik bendungan atau block di depan net bola voli',
+    image: '/src/assets/images/tech_block_smpn3_balung_1795923222990.jpg',
+    imageAlt: 'Ilustrasi bendungan ganda 2 orang siswa SMPN 3 Balung di atas net',
     summary:
-      'Upaya pertahanan lini depan dengan melompat di dekat net dan menjulurkan kedua lengan lurus ke atas guna menahan atau memantulkan smash lawan.',
-    purpose: 'Menghentikan serangan smash lawan langsung di atas net atau mempersempit ruang tembaknya.',
+      'Upaya pertahanan lini depan secara berpasangan (2 orang) dengan melompat bersamaan di dekat net dan menjulurkan empat lengan rapat untuk menutup serangan smash lawan.',
+    purpose: 'Menutup ruang tembak spiker lawan dengan dinding bendungan ganda 2 pemain di atas net.',
     phases: [
       {
-        name: '1. Persiapan & Baca Arah',
+        name: '1. Persiapan & Koordinasi 2 Blocker',
         timeRange: [0, 0.35],
-        summary: 'Berdiri ±50 cm di depan net, kaki selebar bahu, lutut ditekuk siap melompat, kedua tangan di depan dada sambil membaca gerakan spiker lawan.',
-        keyCue: 'Ikuti pergerakan bola dari tosser lawan sebelum melakukan langkah geser.',
+        summary: 'Dua pemain blocker berdiri ±50 cm di depan net, bergerak merapat sejajar membaca arah umpan lawan dengan lutut ditekuk siap melompat serempak.',
+        keyCue: 'Jaga jarak antar-blocker rapat tanpa saling bertabrakan saat melompat.',
       },
       {
-        name: '2. Lompatan & Penetrasi',
+        name: '2. Lompatan & Penetrasi 4 Tangan',
         timeRange: [0.35, 0.72],
-        summary: 'Melompat vertikal tepat setelah spiker lawan melompat. Julurkan kedua lengan lurus ke atas melewati bidang net dengan jari terbuka kaku dan pergelangan mengarah ke bawah.',
-        keyCue: 'Rapatkan jarak kedua lengan agar bola tidak lolos di sela tangan.',
+        summary: 'Kedua blocker melompat vertikal serempak tepat setelah spiker lawan melompat. Julurkan keempat lengan rapat sejajar melewati pita net dengan jari tegang.',
+        keyCue: 'Rapatkan jarak antartangan kedua blocker agar bola tidak lolos di celah tengah.',
       },
       {
         name: '3. Pendaratan & Transisi',
         timeRange: [0.72, 1],
-        summary: 'Tarik tangan ke belakang sebelum turun agar tidak menyentuh pita net, mendarat dengan dua kaki mengeper, lalu berbalik siap menyerang.',
-        keyCue: 'Hindari menyentuh net atau melewati garis tengah di bawah net.',
+        summary: 'Tarik tangan ke dada sebelum turun agar tidak menyentuh net, lalu kedua blocker mendarat dengan dua kaki mengeper siap transisi menyerang.',
+        keyCue: 'Hindari menyentuh pita atas net atau melewati garis tengah.',
       },
     ],
     commonMistakes: [
       {
-        mistake: 'Jari-jari terlalu lemas sehingga bola smash menembus tangan.',
-        correction: 'Tegangkan jari-jari terbuka dan condongkan pergelangan sedikit ke bidang lawan.',
+        mistake: 'Celah antara dua blocker terlalu lebar sehingga smash lawan menembus tengah.',
+        correction: 'Lakukan langkah geser cepat untuk merapatkan bahu dan tangan sebelum melompat.',
       },
       {
         mistake: 'Menjulurkan tangan menyentuh pita atas net saat turun.',
@@ -657,148 +671,143 @@ export const TECHNIQUES: TechniqueItem[] = [
     hotspots: [
       {
         id: 'bl-1',
-        xPercent: 60,
+        xPercent: 56,
         yPercent: 18,
-        label: 'Dinding Tangan Kuat',
-        detail: 'Kedua tangan rapat sejajar dengan jari tegang menembus ruang di atas net.',
+        label: 'Dinding Tangan Ganda',
+        detail: 'Empat tangan dari dua blocker rapat sejajar menembus ruang di atas net.',
       },
       {
         id: 'bl-2',
-        xPercent: 45,
-        yPercent: 44,
-        label: 'Posisi Tubuh Tegak',
-        detail: 'Badan tegak lurus tidak menabrak pita net maupun garis tengah.',
+        xPercent: 46,
+        yPercent: 48,
+        label: 'Bendungan 2 Orang Rapat',
+        detail: 'Kedua pemain melompat serempak dan tegak tanpa menyentuh pita net.',
       },
       {
         id: 'bl-3',
-        xPercent: 35,
-        yPercent: 72,
-        label: 'Lompatan Vertikal Murni',
-        detail: 'Tolakan dua kaki lurus ke atas agar pendaratan tetap di sisi lapangan sendiri.',
+        xPercent: 67,
+        yPercent: 76,
+        label: 'Lompatan Vertikal Sejajar',
+        detail: 'Tolakan dua kaki lurus ke atas agar pendaratan tetap di bidang lapangan sendiri.',
       },
     ],
   },
 ];
 
+export const VOICE_SCRIPTS = {
+  tujuan:
+    'Halo Sobat MPI di manapun Anda berada! Selamat datang di halaman Tujuan Pembelajaran Media Pembelajaran Interaktif Bola Voli Kelas 8 SMP, mengacu pada Kurikulum Merdeka Fase D elemen Keterampilan dan Pengetahuan Gerak. Pada capaian pembelajaran ini, Anda diharapkan mampu mempraktikkan sekaligus menganalisis fakta, konsep, dan prosedur keterampilan gerak permainan net bola voli dengan kerja sama, sportivitas, dan tanggung jawab. Terdapat empat tujuan pembelajaran utama. Pertama, TP 8.1 Konsep dan Peraturan: Anda akan memahami ukuran lapangan standar 18 kali 9 meter, jarak garis serang 3 meter, tinggi net putra 2,43 meter serta putri 2,24 meter, sistem skor rally point 25 poin, dan mekanisme rotasi enam posisi searah jarum jam. Kedua, TP 8.2 Passing Bawah dan Passing Atas: Anda menganalisis sikap kuda-kuda, sudut lengan, bentuk jari mangkuk di atas dahi, titik perkenaan bola, serta cara mengoreksi kesalahan umum. Ketiga, TP 8.3 Servis, Smash, dan Bendungan: Anda membedah rangkaian teknik servis bawah, servis atas, kolaborasi umpan dan pukulan smash bersama pengumpan, hingga bendungan ganda dua orang di atas net lewat simulasi 3D 360 derajat. Keempat, TP 8.4 Evaluasi dan Karakter: Anda akan menguji penguasaan materi melalui 5 soal kuis interaktif berbatas waktu untuk mencapai ketuntasan minimal 75 persen, sekaligus menumbuhkan profil pelajar Pancasila yaitu gotong royong, mandiri, dan bernalar kritis!',
+  materi:
+    'Salam olahraga Sobat MPI di manapun Anda berada! Di halaman Materi ini, kita akan mempelajari secara menyeluruh peraturan dasar, denah lapangan interaktif, serta anatomi enam teknik dasar permainan bola voli. Pertama, ingat empat aturan resmi FIVB dan PBVSI: setiap regu berisi 6 pemain aktif di lapangan, pertandingan memakai sistem rally point hingga 25 poin dengan selisih minimal 2 poin, setiap tim maksimal melakukan 3 kali sentuhan sebelum menyeberangkan bola dan sentuhan block tidak dihitung sebagai jatah sentuhan pertama, serta setiap tim yang merebut kembali hak servis wajib melakukan rotasi searah jarum jam. Kedua, perhatikan denah lapangan berukuran 18 kali 9 meter yang terbagi oleh garis tengah di bawah net dan garis serang sejauh 3 meter. Baris depan diisi Posisi 4 kiri depan, Posisi 3 tengah depan atau pengumpan utama, dan Posisi 2 kanan depan; sedangkan baris belakang diisi Posisi 5 kiri belakang, Posisi 6 tengah belakang, dan Posisi 1 kanan belakang sebagai server yang memulai servis dari belakang garis akhir. Klik tombol Putar Rotasi untuk mengamati pergeseran pemain, lalu pilih kategori net putra 2,43 meter atau net putri 2,24 meter. Ketiga, gulir ke galeri anatomi enam teknik dasar di bawah dan klik titik-titik bernomor untuk mempelajari titik perkenaan bola serta koreksi kesalahan sebelum mempraktikkannya di Studio Animasi 3D!',
+  stem:
+    'Halo Sobat MPI di manapun Anda berada! Selamat datang di Laboratorium STEM Bola Voli, tempat kita menghubungkan Sains, Teknologi, Rekayasa atau Engineering, dan Matematika langsung ke teknik permainan bola voli kelas 8! Pertama, pada pilar Sains Fisika, gerakkan pengatur sudut lontaran dan kecepatan awal untuk mengamati gerak parabola bola, Hukum Kedua Newton tentang gaya impuls pukulan, serta energi kinetik bola bermassa 0,27 kilogram saat melewati net putra 2,43 meter atau putri 2,24 meter. Kedua, pada pilar Teknologi, Anda dapat mempelajari peran radar kecepatan bola, pemetaan kinematika sendi 3D seperti di Studio VoliLab 8, dan teknologi video challenge berkecepatan tinggi. Ketiga, pada pilar Rekayasa atau Engineering, ujilah simulasi pendaratan smash untuk membuktikan secara ilmiah mengapa menekuk lutut mengeper memperpanjang jarak pengereman sehingga beban benturan pada sendi lutut turun drastis hingga hampir empat kali lipat! Keempat, pada pilar Matematika, hitung luas lapangan 18 kali 9 meter, rasio zona serang 3 meter, serta hukum sudut pantulan lengan passing bawah menuju pengumpan di posisi 3. Selamat bereksperimen!',
+  techniques: {
+    'passing-bawah':
+      'Halo Sobat MPI di manapun Anda berada! Mari kita bedah teknik Passing Bawah berpasangan dua orang secara menyeluruh dari fase persiapan hingga gerak lanjutan. Teknik ini berfungsi menerima servis lawan atau menahan smash agar bola terarah stabil ke pengumpan. Pada fase pertama, Sikap Persiapan: pemain pertama membuka kaki selebar bahu dengan satu kaki sedikit di depan, menekuk kedua lutut sekitar 45 derajat untuk kuda-kuda rendah yang kokoh, badan condong ke depan, sementara rekan kedua sudah bersiap di area depan net menanti umpan. Pada fase kedua, Pelaksanaan dan Perkenaan: rapatkan kedua lengan lurus ke depan badan dengan kedua ibu jari sejajar, kunci kedua siku agar tidak menekuk, lalu ayunkan lengan serempak dari bahu dengan dorongan ekstensi lutut. Titik perkenaan bola wajib mengenai bagian datar lengan bawah sekitar 5 sampai 10 sentimeter di atas pergelangan tangan, bukan di kepalan jari. Pada fase ketiga, Gerak Lanjutan: bola memantul melambung tinggi secara terkontrol menuju rekan kedua di depan net, ayunan lengan berhenti tidak lebih tinggi dari bahu agar bola tidak memantul ke belakang, dan tubuh segera kembali ke posisi siap!',
+    'passing-atas':
+      'Sobat MPI di manapun Anda berada, sekarang kita pelajari teknik Passing Atas dua orang secara tuntas sebagai dasar pengumpan atau tosser mengatur serangan! Pada fase pertama, Sikap Persiapan: pengumpan segera bergerak cepat menempatkan posisi badan tepat di bawah jatuhnya bola, lutut sedikit ditekuk, kedua siku diangkat terbuka seimbang di depan atas wajah, dan seluruh jari dibuka lentur membentuk setengah bola atau mangkuk di atas dahi, sementara rekan penyerang bersiap mengambil ancang-ancang di sisi serang. Pada fase kedua, Pelaksanaan dan Perkenaan: saat bola turun tepat di atas depan dahi, terima bola secara halus menggunakan ruas atas jari-jari dan ibu jari, bukan dengan telapak tangan agar tidak terjadi pelanggaran double hit atau tangkapan. Dorong bola ke atas depan dengan meluruskan siku, pergelangan tangan, dan melentingkan lutut secara bersamaan. Pada fase ketiga, Gerak Lanjutan: bola melambung mulus dengan parabola ideal menuju zona serangan rekan setim, kedua lengan ikut lurus ke arah jalannya umpan, dan pengumpan bersiap melindungi pertahanan!',
+    'servis-bawah':
+      'Mari kita simak penjelasan lengkap teknik Servis Bawah dari belakang garis akhir lapangan, Sobat MPI di manapun Anda berada! Servis bawah adalah pukulan pembuka permainan yang akurat dan konsisten untuk siswa kelas 8. Pada fase pertama, Sikap Persiapan: berdirilah di luar garis akhir tanpa menginjak garis lapangan; letakkan kaki kiri di depan dan kaki kanan di belakang untuk pemain bertangan kanan, tekuk lutut ringan, badan agak condong ke depan, serta pegang bola dengan tangan kiri setinggi pinggang. Pada fase kedua, Pelaksanaan dan Perkenaan: ayunkan lengan kanan yang lurus dan kencang dari bawah ke belakang, lepaskan atau lambungkan bola tipis sekitar 15 sentimeter di depan badan, lalu ayunkan lengan kanan ke depan mengenai bagian tengah-bawah bola dengan pangkal telapak tangan atau kepalan tangan yang rapat dan kokoh agar bola mendapat dorongan ke atas depan melewati net. Pada fase ketiga, Gerak Lanjutan: ikuti gerakan ayunan lengan lurus mengarah ke bidang lapangan lawan, pindahkan berat badan dari kaki belakang ke kaki depan, lalu segera melangkah masuk menempati zona pertahanan kanan belakang!',
+    'servis-atas':
+      'Inilah penjelasan mendetail teknik Servis Atas untuk menghasilkan laju bola cepat dan menekan pertahanan lawan, Sobat MPI di manapun Anda berada! Pada fase pertama, Sikap Persiapan dan Lambungan: berdiri rileks di belakang garis akhir dengan kaki kiri di depan, pegang bola di depan dada, lalu tangan kiri melambungkan bola lurus vertikal sekitar 60 sentimeter di atas depan bahu pemukul, jangan terlalu jauh ke belakang. Bersamaan dengan itu, tarik siku kanan tinggi ke belakang bahu dengan dada sedikit membusung. Pada fase kedua, Pelaksanaan dan Pukulan: lentingkan pinggang dan bahu ke depan, ayunkan lengan kanan lurus ke titik jangkauan tertinggi, lalu pukul bagian tengah-belakang bola dengan telapak tangan terbuka dan lecutan cepat pada pergelangan tangan agar bola berputar ke depan atau topspin sehingga menukik tajam melewati pita net. Pada fase ketiga, Gerak Lanjutan: lengan pemukul turun menyilang ke samping kiri tubuh mengikuti momentum alami, sementara kaki kanan melangkah masuk ke lapangan untuk langsung bersiap bertahan!',
+    smash:
+      'Luar biasa, Sobat MPI di manapun Anda berada! Mari kita pelajari rangkaian lengkap kombinasi serangan Smash dua orang antara pengumpan dan penyerang! Smash adalah teknik pukulan keras menukik untuk mencetak poin. Pada fase pertama, Umpan Tosser dan Langkah Awalan: pengumpan melambungkan bola umpan tinggi melengkung dekat net, sementara penyerang di belakang garis serang melakukan langkah awalan eksplosif dua hingga tiga langkah panjang terakhir, lalu menekuk kedua lutut dan mengayunkan kedua lengan jauh ke belakang sebagai ancang-ancang tolakan dua kaki. Pada fase kedua, Melayang dan Pukulan: kedua kaki menolak kuat secara vertikal ke atas; di udara badan melenting ke belakang, lengan kanan ditarik di belakang kepala lalu memukul bola pada titik jangkauan tertinggi tepat di depan atas kepala menggunakan telapak tangan terbuka dengan lecutan pergelangan ke bawah agar bola menukik tajam melewati net. Pada fase ketiga, Pendaratan Aman: mendaratlah menggunakan kedua ujung telapak kaki secara bersamaan sambil mengeperkan atau menekuk kedua lutut secara lentur guna meredam benturan sendi tanpa menyentuh pita net maupun melintasi garis tengah!',
+    block:
+      'Sobat MPI di manapun Anda berada, mari kita bedah teknik pertahanan lini depan yaitu Bendungan Ganda atau Block dua orang di atas net! Teknik ini bertujuan menutup sudut serangan smash lawan. Pada fase pertama, Persiapan dan Koordinasi Dua Blocker: kedua pemain berdiri sekitar 50 sentimeter di depan net, bergerak geser menyamping agar bahu merapat sejajar tanpa celah di tengah, lutut ditekuk siap melompat, dan kedua telapak tangan bersiap di depan dada menghadap net sambil membaca arah bola pengumpan lawan. Pada fase kedua, Lompatan dan Penetrasi Empat Tangan: kedua blocker melompat lurus vertikal secara serempak sesaat setelah spiker lawan melompat. Julurkan keempat lengan lurus ke atas rapat berdampingan melewati pita atas net dengan jari-jari dibuka lebar dan tegang serta pergelangan tangan sedikit condong ke area lawan agar bola langsung memantul turun ke sisi lawan. Ingat, dalam aturan resmi, sentuhan block tidak dihitung sebagai jatah tiga sentuhan tim. Pada fase ketiga, Pendaratan dan Transisi: tarik kembali tangan ke arah dada sebelum tubuh turun agar tidak menyentuh net, lalu mendarat dengan dua kaki mengeper seimbang siap bertransisi ke serangan balik!',
+  } as Record<TechniqueId, string>,
+};
+
+export function buildQuizVoiceScript(
+  questionNumber: number,
+  total: number,
+  q: QuizQuestion,
+  showExplanation: boolean
+): string {
+  const letters = ['A', 'B', 'C', 'D'];
+  const optionsText = q.options
+    .map((opt, idx) => `Pilihan ${letters[idx]}: ${opt}.`)
+    .join(' ');
+  const base = `Sobat MPI di manapun Anda berada, mari simak soal evaluasi nomor ${questionNumber} dari ${total}, topik ${q.topic}. Pertanyaannya: ${q.question} ${optionsText}`;
+  if (showExplanation) {
+    return `${base} Pembahasannya adalah: ${q.explanation}`;
+  }
+  return `${base} Pilih jawaban yang paling tepat ya!`;
+}
+
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 1,
-    topic: 'Peraturan & Lapangan',
-    question: 'Berapakah ukuran panjang dan lebar lapangan bola voli standar internasional (FIVB/PBVSI)?',
+    topic: 'Peraturan, Lapangan & Net',
+    question:
+      'Berapakah ukuran panjang dan lebar lapangan bola voli standar serta tinggi net resmi untuk kategori putra dan putri?',
     options: [
-      '16 meter × 8 meter',
-      '18 meter × 9 meter',
-      '20 meter × 10 meter',
-      '24 meter × 12 meter',
+      'Lapangan 16 × 8 meter, tinggi net putra 2,40 m dan putri 2,20 m',
+      'Lapangan 18 × 9 meter, tinggi net putra 2,43 m dan putri 2,24 m',
+      'Lapangan 20 × 10 meter, tinggi net putra 2,50 m dan putri 2,30 m',
+      'Lapangan 18 × 9 meter, tinggi net putra 2,35 m dan putri 2,15 m',
     ],
     correctIndex: 1,
-    explanation: 'Lapangan bola voli resmi berukuran panjang 18 meter dan lebar 9 meter, yang dibagi menjadi dua petak masing-masing berukuran 9 × 9 meter.',
+    explanation:
+      'Lapangan bola voli standar FIVB/PBVSI berukuran 18 × 9 meter dengan tinggi net resmi 2,43 meter untuk putra dan 2,24 meter untuk putri.',
   },
   {
     id: 2,
-    topic: 'Peraturan & Net',
-    question: 'Tinggi net resmi permainan bola voli untuk kategori putra dan putri secara berturut-turut adalah...',
+    topic: 'Rotasi & Posisi Server',
+    question:
+      'Ketika sebuah tim merebut hak servis dari lawan, ke arah manakah posisi pemain bergeser dan pemain dari zona berapakah yang bertugas melakukan servis?',
     options: [
-      '2,43 meter dan 2,24 meter',
-      '2,50 meter dan 2,30 meter',
-      '2,40 meter dan 2,20 meter',
-      '2,35 meter dan 2,15 meter',
+      'Berlawanan arah jarum jam, servis dilakukan pemain di posisi 4',
+      'Searah jarum jam, servis dilakukan pemain yang menempati posisi 1',
+      'Hanya bertukar baris depan dan belakang, servis dari posisi 3',
+      'Bebas berpindah tempat, servis dilakukan pemain di posisi 6',
     ],
-    correctIndex: 0,
-    explanation: 'Berdasarkan peraturan resmi FIVB, tinggi net untuk putra adalah 2,43 meter dan untuk putri adalah 2,24 meter.',
+    correctIndex: 1,
+    explanation:
+      'Rotasi pemain bola voli dilakukan searah jarum jam, sehingga pemain posisi 2 bergeser ke posisi 1 (kanan belakang) untuk melakukan servis dari belakang garis akhir.',
   },
   {
     id: 3,
-    topic: 'Rotasi & Posisi',
-    question: 'Pada permainan bola voli, arah pergeseran (rotasi) posisi pemain ketika tim memperoleh hak servis adalah...',
+    topic: 'Passing Bawah',
+    question:
+      'Bagian lengan yang paling tepat digunakan sebagai titik perkenaan bola saat melakukan passing bawah agar pantulan stabil menuju rekan pengumpan adalah...',
     options: [
-      'Berlawanan arah jarum jam',
-      'Searah jarum jam',
-      'Hanya bertukar antara baris depan dan belakang',
-      'Bebas sesuai keinginan kapten tim',
+      'Kepalan jari-jari tangan yang ditekuk',
+      'Telapak tangan bagian dalam yang terbuka',
+      'Bagian datar lengan bawah di atas pergelangan tangan dengan siku terkunci lurus',
+      'Siku bagian dalam yang ditekuk 90 derajat',
     ],
-    correctIndex: 1,
-    explanation: 'Ketika sebuah tim merebut hak servis dari lawan, seluruh pemain bergeser satu posisi searah jarum jam (posisi 2 ke posisi 1 untuk melakukan servis).',
+    correctIndex: 2,
+    explanation:
+      'Perkenaan pada bidang datar lengan bawah (5–10 cm di atas pergelangan tangan) dengan siku lurus terkunci menghasilkan pantulan stabil menuju rekan pengumpan.',
   },
   {
     id: 4,
-    topic: 'Passing Bawah',
-    question: 'Bagian lengan yang paling tepat digunakan sebagai titik perkenaan bola saat melakukan passing bawah adalah...',
+    topic: 'Passing Atas & Smash',
+    question:
+      'Setelah melompat melakukan smash dari umpan passing atas, bagaimanakah sikap kaki yang benar saat mendarat agar terhindar dari cedera?',
     options: [
-      'Kepalan jari tangan',
-      'Telapak tangan bagian dalam',
-      'Bagian datar lengan bawah di atas pergelangan tangan',
-      'Siku bagian dalam',
+      'Mendarat menggunakan satu kaki terkuat secara kaku',
+      'Mendarat dengan tumit terlebih dahulu sambil meluruskan lutut',
+      'Mendarat menggunakan kedua ujung kaki bersamaan sambil mengeperkan lutut',
+      'Melompat maju melewati garis tengah di bawah net',
     ],
     correctIndex: 2,
-    explanation: 'Perkenaan bola pada bagian datar lengan bawah (5–10 cm di atas pergelangan tangan) dengan siku terkunci menghasilkan pantulan yang paling stabil dan terkontrol.',
+    explanation:
+      'Mendarat dengan kedua ujung kaki secara bersamaan sambil mengeperkan (menekuk) lutut meredam benturan sendi lutut dan pergelangan kaki dengan aman.',
   },
   {
     id: 5,
-    topic: 'Passing Atas',
-    question: 'Bagaimana posisi jari-jari tangan yang benar saat menerima dan mendorong bola pada teknik passing atas?',
+    topic: 'Bendungan (Block) 2 Orang',
+    question:
+      'Mengapa dua pemain blocker harus merapatkan jarak antartangan saat melakukan bendungan ganda (2 orang) di atas net, dan bagaimana status sentuhannya?',
     options: [
-      'Dirapatkan lurus menghadap ke bawah',
-      'Dikepal kuat seperti meninju bola',
-      'Dibuka lebar membentuk mangkuk di atas dahi dengan ibu jari dan telunjuk membentuk segitiga',
-      'Digerakkan dengan telapak tangan kaku',
+      'Agar bola tidak lolos di celah tengah, dan sentuhan block tidak dihitung dalam batas 3 kali sentuhan tim',
+      'Agar tangan menyentuh pita atas net, dan langsung dihitung sebagai sentuhan pertama tim',
+      'Untuk memperlambat lompatan, dan dihitung 2 kali sentuhan dari jatah 3 sentuhan tim',
+      'Agar bola keluar lapangan, dan pemain baris belakang wajib ikut melompat di depan net',
     ],
-    correctIndex: 2,
-    explanation: 'Jari-jari dibuka lentur membentuk cekungan/mangkuk di atas dahi sehingga seluruh ruas jari dapat mendorong bola secara halus dan akurat.',
-  },
-  {
-    id: 6,
-    topic: 'Servis',
-    question: 'Pemain yang bertugas melakukan pukulan servis pertama kali berada pada posisi zona nomor...',
-    options: ['Posisi 1 (kanan belakang)', 'Posisi 3 (tengah depan)', 'Posisi 4 (kiri depan)', 'Posisi 6 (tengah belakang)'],
     correctIndex: 0,
-    explanation: 'Servis selalu dilakukan oleh pemain yang menempati posisi 1 (zona kanan belakang) dari belakang garis akhir lapangan.',
-  },
-  {
-    id: 7,
-    topic: 'Servis Atas',
-    question: 'Tujuan utama melakukan lecutan pergelangan tangan saat memukul bola pada servis atas adalah...',
-    options: [
-      'Agar bola melambung sangat tinggi keluar lapangan',
-      'Memberikan putaran depan (top-spin) sehingga bola menukik tajam di area lawan',
-      'Memperlambat laju bola agar mudah ditangkap lawan',
-      'Mengurangi risiko bola mengenai jari',
-    ],
-    correctIndex: 1,
-    explanation: 'Lecutan pergelangan tangan menghasilkan efek top-spin yang membuat bola turun menukik dengan cepat setelah melewati net.',
-  },
-  {
-    id: 8,
-    topic: 'Smash & Pendaratan',
-    question: 'Sikap kaki yang benar saat mendarat setelah melakukan lompatan smash agar terhindar dari cedera adalah...',
-    options: [
-      'Mendarat dengan satu kaki terkuat secara lurus kaku',
-      'Mendarat dengan tumit terlebih dahulu dengan lutut terkunci',
-      'Mendarat menggunakan kedua ujung kaki bersamaan sambil mengeperkan lutut',
-      'Melompat ke depan melewati garis tengah net',
-    ],
-    correctIndex: 2,
-    explanation: 'Mendarat menggunakan kedua ujung kaki bersamaan dengan lutut mengeper (flexi) berfungsi meredam beban tumbukan pada sendi lutut dan pergelangan kaki.',
-  },
-  {
-    id: 9,
-    topic: 'Bendungan (Block)',
-    question: 'Dalam aturan sentuhan tim bola voli, apakah sentuhan pemain saat melakukan block dihitung sebagai sentuhan pertama dari jatah 3 kali sentuhan tim?',
-    options: [
-      'Ya, selalu dihitung sebagai sentuhan pertama',
-      'Tidak, sentuhan block tidak dihitung sehingga tim masih memiliki 3 kali sentuhan',
-      'Hanya dihitung jika bola keluar lapangan',
-      'Dihitung 2 kali sentuhan sekaligus',
-    ],
-    correctIndex: 1,
-    explanation: 'Sesuai aturan resmi bola voli, sentuhan saat melakukan bendungan (block) tidak dihitung dalam batas 3 kali sentuhan tim.',
-  },
-  {
-    id: 10,
-    topic: 'Garis Serang',
-    question: 'Berapa jarak garis serang (attack line) dari garis tengah net pada masing-masing sisi lapangan bola voli?',
-    options: ['2 meter', '3 meter', '4 meter', '4,5 meter'],
-    correctIndex: 1,
-    explanation: 'Garis serang berjarak 3 meter dari garis tengah, membagi setiap sisi lapangan menjadi zona depan (3 m) dan zona belakang (6 m).',
+    explanation:
+      'Bendungan ganda merapatkan 4 tangan di atas net untuk menutup ruang smash lawan, dan sesuai aturan resmi sentuhan block tidak mengurangi jatah 3 kali sentuhan tim.',
   },
 ];

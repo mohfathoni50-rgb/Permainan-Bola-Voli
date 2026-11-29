@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AlertTriangle, CheckCircle, Eye, Play } from 'lucide-react';
-import { TECHNIQUES, type TechniqueId } from '../data/volleyballData';
+import { TECHNIQUES, VOICE_SCRIPTS, type TechniqueId } from '../data/volleyballData';
+import { CokiNarratorBar } from './CokiNarratorBar';
 
 interface TechniqueGalleryProps {
   onOpenIn3D: (techniqueId: TechniqueId) => void;
@@ -64,6 +65,16 @@ export function TechniqueGallery({ onOpenIn3D }: TechniqueGalleryProps) {
         })}
       </div>
 
+      <div className="mt-5">
+        <CokiNarratorBar
+          compact
+          title={`Narasi Teknik · ${technique.title}`}
+          subtitle="Penjelasan anatomi gerak, pelaksanaan, dan tips anti-salah"
+          script={VOICE_SCRIPTS.techniques[technique.id]}
+          mode={`materi-${technique.id}`}
+        />
+      </div>
+
       {/* 2-Column Visual Hotspot & Phases Card */}
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: Interactive Hotspot Visual */}
@@ -87,24 +98,42 @@ export function TechniqueGallery({ onOpenIn3D }: TechniqueGalleryProps) {
               </div>
             )}
 
-            {/* Interactive Hotspot Pin Buttons */}
+            {/* Interactive Hotspot Pin Buttons with Bahasa Indonesia Callout Labels */}
             {technique.hotspots.map((spot, idx) => {
               const isSelected = activeHotspot?.id === spot.id;
+              const alignRight = spot.xPercent > 58;
               return (
-                <button
+                <div
                   key={spot.id}
-                  type="button"
-                  onClick={() => setActiveHotspotId(spot.id)}
-                  aria-label={`Titik analisis ${idx + 1}: ${spot.label}`}
                   style={{ left: `${spot.xPercent}%`, top: `${spot.yPercent}%` }}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border-2 font-mono text-xs font-bold shadow-md transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${
-                    isSelected
-                      ? 'scale-110 border-white bg-orange-600 text-white'
-                      : 'border-white bg-blue-700/95 text-white hover:scale-105'
-                  }`}
+                  className="absolute -translate-x-1/2 -translate-y-1/2 z-10 flex items-center gap-1.5"
                 >
-                  {idx + 1}
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveHotspotId(spot.id)}
+                    aria-label={`Titik analisis ${idx + 1}: ${spot.label}`}
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 font-mono text-xs font-bold shadow-md transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${
+                      isSelected
+                        ? 'scale-110 border-white bg-orange-600 text-white'
+                        : 'border-white bg-blue-700/95 text-white hover:scale-105'
+                    }`}
+                  >
+                    {idx + 1}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveHotspotId(spot.id)}
+                    className={`hidden sm:inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold shadow-sm whitespace-nowrap transition-colors ${
+                      alignRight ? 'order-first' : ''
+                    } ${
+                      isSelected
+                        ? 'bg-orange-600 text-white'
+                        : 'bg-slate-900/85 text-white hover:bg-slate-900'
+                    }`}
+                  >
+                    {spot.label}
+                  </button>
+                </div>
               );
             })}
           </div>

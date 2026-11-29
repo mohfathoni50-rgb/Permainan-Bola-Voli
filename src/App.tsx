@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { stopAllNarratorAudio } from './components/CokiNarratorBar';
+import { stopChampionAnthem } from './utils/soundEffects';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { InteractiveCourt } from './components/InteractiveCourt';
 import { Navbar } from './components/Navbar';
 import { QuizSection } from './components/QuizSection';
+import { StemLabSection } from './components/StemLabSection';
 import { TechniqueGallery } from './components/TechniqueGallery';
 import { TujuanSection } from './components/TujuanSection';
 import { Volleyball3DStudio } from './components/Volleyball3DStudio';
@@ -49,6 +52,7 @@ function getInitialSection(): SectionId {
     sec === 'beranda' ||
     sec === 'tujuan' ||
     sec === 'materi' ||
+    sec === 'stem' ||
     sec === 'animasi3d' ||
     sec === 'evaluasi'
   ) {
@@ -78,6 +82,8 @@ export default function App() {
   const progressSummary = calculateLearningProgress(progressState);
 
   const handleNavigate = (section: SectionId) => {
+    stopAllNarratorAudio();
+    stopChampionAnthem();
     setActiveSection(section);
     if (section === 'animasi3d') {
       setProgressState((prev) =>
@@ -110,6 +116,8 @@ export default function App() {
   };
 
   const handleOpenIn3D = (techId: TechniqueId) => {
+    stopAllNarratorAudio();
+    stopChampionAnthem();
     handleSelectTech3D(techId);
     setActiveSection('animasi3d');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -171,15 +179,22 @@ export default function App() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleNavigate('animasi3d')}
+                  onClick={() => handleNavigate('stem')}
                   className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-blue-700 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-800"
                 >
-                  Lanjut ke Animasi 3D
+                  Lanjut ke Lab STEM
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
           </section>
+        )}
+
+        {activeSection === 'stem' && (
+          <StemLabSection
+            onNavigate={handleNavigate}
+            onOpenIn3D={handleOpenIn3D}
+          />
         )}
 
         {activeSection === 'animasi3d' && (

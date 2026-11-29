@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { AnimationFramePose } from '../../utils/volleyballLogic';
+import type { AnimationFramePose, JointAngles } from '../../utils/volleyballLogic';
 
 export interface AthleteRig {
   root: THREE.Group;
@@ -8,8 +8,10 @@ export interface AthleteRig {
   head: THREE.Group;
   leftShoulder: THREE.Group;
   leftElbow: THREE.Group;
+  leftFingers: THREE.Group;
   rightShoulder: THREE.Group;
   rightElbow: THREE.Group;
+  rightFingers: THREE.Group;
   leftHip: THREE.Group;
   leftKnee: THREE.Group;
   rightHip: THREE.Group;
@@ -150,23 +152,131 @@ export function createNetGridTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-export function createJerseyNumberTexture(maxAnisotropy: number): THREE.CanvasTexture {
+export function createJerseyNumberTexture(
+  maxAnisotropy: number,
+  jerseyNumber = '8'
+): THREE.CanvasTexture {
+  // UV wraps around LatheGeometry: phi=0 (u=0/1) is +Z (back), phi=PI (u=0.5) is -Z (chest front)
+  // CanvasTexture has flipY=true, so canvas y=0 maps to top (collar, v=1) and y=256 maps to waist (v=0).
   const canvas = document.createElement('canvas');
-  canvas.width = 128;
-  canvas.height = 128;
+  canvas.width = 512;
+  canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
+
+  // Base royal blue SMPN 3 Balung jersey
   ctx.fillStyle = '#1d4ed8';
-  ctx.fillRect(0, 0, 128, 128);
+  ctx.fillRect(0, 0, 512, 256);
 
+  // Subtle fabric rib shading
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+  for (let y = 0; y < 256; y += 8) {
+    ctx.fillRect(0, y, 512, 2);
+  }
+
+  // Orange side piping along left & right ribs (u=0.25 and u=0.75)
   ctx.fillStyle = '#f97316';
-  ctx.fillRect(0, 0, 12, 128);
-  ctx.fillRect(116, 0, 12, 128);
+  ctx.fillRect(116, 0, 24, 256);
+  ctx.fillRect(372, 0, 24, 256);
 
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 68px sans-serif';
+  // White & orange collar band at top (v=1 => y=0)
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(0, 0, 512, 18);
+  ctx.fillStyle = '#f97316';
+  ctx.fillRect(0, 18, 512, 6);
+
+  // School name + crisp jersey number on chest (u=0.5 => x=256) and back (u=0/1 => x=0 & 512)
+  const drawMarkings = (cx: number) => {
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // School label across upper chest / shoulders
+    ctx.fillStyle = '#fed7aa';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.fillText('SMPN 3 BALUNG', cx, 66);
+
+    // Jersey number
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 88px sans-serif';
+    ctx.fillText(jerseyNumber, cx, 134);
+    ctx.restore();
+  };
+
+  drawMarkings(256);
+  drawMarkings(0);
+  drawMarkings(512);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.anisotropy = maxAnisotropy;
+  return tex;
+}
+
+function createGymBannerTexture(maxAnisotropy: number): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 192;
+  const ctx = canvas.getContext('2d')!;
+
+  const grad = ctx.createLinearGradient(0, 0, 1024, 0);
+  grad.addColorStop(0, '#0f172a');
+  grad.addColorStop(0.5, '#1e3a8a');
+  grad.addColorStop(1, '#0f172a');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1024, 192);
+
+  // Orange accent borders
+  ctx.fillStyle = '#f97316';
+  ctx.fillRect(0, 0, 1024, 10);
+  ctx.fillRect(0, 182, 1024, 10);
+
+  // Emblem badges on left & right
+  [84, 940].forEach((bx) => {
+    ctx.fillStyle = '#f97316';
+    ctx.beginPath();
+    ctx.arc(bx, 96, 40, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 26px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('V8', bx, 98);
+  });
+
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('8', 64, 66);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 54px sans-serif';
+  ctx.fillText('GOR SMPN 3 BALUNG', 512, 76);
+
+  ctx.fillStyle = '#fed7aa';
+  ctx.font = 'bold 24px sans-serif';
+  ctx.fillText('MEDIA PEMBELAJARAN BOLA VOLI · PJOK KELAS VIII', 512, 134);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = maxAnisotropy;
+  return tex;
+}
+
+function createSidelineLabelTexture(maxAnisotropy: number): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#1e3a8a';
+  ctx.fillRect(0, 0, 1024, 128);
+  ctx.fillStyle = '#f97316';
+  ctx.fillRect(0, 0, 1024, 10);
+  ctx.fillRect(0, 118, 1024, 10);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 54px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('SMPN 3 BALUNG  ·  BOLA VOLI', 512, 66);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -240,6 +350,54 @@ export function buildCourtAndNet(maxAnisotropy: number): {
   // Sidelines (18m long)
   addLine(0.06, 18.06, -4.5, netZ);
   addLine(0.06, 18.06, 4.5, netZ);
+
+  // SMPN 3 BALUNG Sideline Court Apron Strips
+  const sidelineTex = createSidelineLabelTexture(maxAnisotropy);
+  const sidelineMat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    map: sidelineTex,
+    roughness: 0.72,
+    metalness: 0.04,
+  });
+  [-5.25, 5.25].forEach((sx) => {
+    const strip = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 0.88), sidelineMat);
+    strip.rotation.x = -Math.PI / 2;
+    strip.rotation.z = sx < 0 ? Math.PI / 2 : -Math.PI / 2;
+    strip.position.set(sx, 0.015, netZ + 1.4);
+    strip.receiveShadow = true;
+    courtGroup.add(strip);
+  });
+
+  // Back-wall GOR SMPN 3 BALUNG Banner behind opponent court (framed cleanly in serong & depan views)
+  const bannerTex = createGymBannerTexture(maxAnisotropy);
+  const bannerGroup = new THREE.Group();
+  bannerGroup.position.set(-1.1, 2.45, -10.8);
+
+  const bannerFrame = new THREE.Mesh(
+    new THREE.BoxGeometry(8.6, 1.62, 0.08),
+    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6, metalness: 0.2 })
+  );
+  bannerGroup.add(bannerFrame);
+
+  const bannerFace = new THREE.Mesh(
+    new THREE.PlaneGeometry(8.32, 1.46),
+    new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: bannerTex,
+      roughness: 0.65,
+      metalness: 0.05,
+    })
+  );
+  bannerFace.position.z = 0.045;
+  bannerGroup.add(bannerFace);
+
+  const standMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.5, metalness: 0.6 });
+  [-3.85, 3.85].forEach((bx) => {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.55, 12), standMat);
+    leg.position.set(bx, -1.2, 0);
+    bannerGroup.add(leg);
+  });
+  courtGroup.add(bannerGroup);
 
   // Net Assembly
   const netGroup = new THREE.Group();
@@ -325,48 +483,90 @@ export function buildCourtAndNet(maxAnisotropy: number): {
   };
 }
 
-export function buildAthleteRig(maxAnisotropy: number): AthleteRig {
+function createLatheLimb(profile: [number, number][], radialSegments = 20): THREE.LatheGeometry {
+  const pts = profile.map(([r, y]) => new THREE.Vector2(r, y));
+  return new THREE.LatheGeometry(pts, radialSegments);
+}
+
+function createSneakerGeometry(): THREE.ExtrudeGeometry {
+  // Side-view sneaker silhouette extruded along X then centered
+  const shape = new THREE.Shape();
+  shape.moveTo(-0.12, 0); // toe tip (-Z after rotation)
+  shape.quadraticCurveTo(-0.115, 0.032, -0.065, 0.044); // toe box curve
+  shape.lineTo(-0.01, 0.072); // tongue / vamp slope
+  shape.quadraticCurveTo(0.03, 0.078, 0.068, 0.072); // ankle collar opening
+  shape.quadraticCurveTo(0.095, 0.048, 0.092, 0.008); // Achilles heel curve
+  shape.lineTo(0.088, 0);
+  shape.closePath();
+
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.082,
+    bevelEnabled: true,
+    bevelThickness: 0.01,
+    bevelSize: 0.008,
+    bevelSegments: 3,
+  });
+  geo.center();
+  // Rotate so side profile aligns with Z-axis (toe toward -Z)
+  geo.rotateY(-Math.PI / 2);
+  return geo;
+}
+
+export function buildAthleteRig(
+  maxAnisotropy: number,
+  jerseyNumber = '8'
+): AthleteRig {
   const root = new THREE.Group();
 
   const skinMat = new THREE.MeshStandardMaterial({
-    color: 0xe6ad85,
-    roughness: 0.68,
+    color: 0xd99b72,
+    roughness: 0.56,
     metalness: 0.02,
   });
   const jerseyMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
-    map: createJerseyNumberTexture(maxAnisotropy),
-    roughness: 0.6,
-    metalness: 0.04,
+    map: createJerseyNumberTexture(maxAnisotropy, jerseyNumber),
+    roughness: 0.82,
+    metalness: 0.03,
   });
   const jerseyTrimMat = new THREE.MeshStandardMaterial({
     color: 0x1d4ed8,
-    roughness: 0.6,
-    metalness: 0.04,
+    roughness: 0.8,
+    metalness: 0.03,
   });
   const shortsMat = new THREE.MeshStandardMaterial({
     color: 0x0f172a,
-    roughness: 0.78,
-    metalness: 0.03,
+    roughness: 0.86,
+    metalness: 0.02,
   });
   const hairMat = new THREE.MeshStandardMaterial({
+    color: 0x1b1715,
+    roughness: 0.42,
+    metalness: 0.08,
+  });
+  const scleraMat = new THREE.MeshStandardMaterial({
+    color: 0xf8fafc,
+    roughness: 0.25,
+    metalness: 0.02,
+  });
+  const irisMat = new THREE.MeshStandardMaterial({
     color: 0x1e1b18,
-    roughness: 0.52,
+    roughness: 0.15,
     metalness: 0.05,
   });
   const accentMat = new THREE.MeshStandardMaterial({
     color: 0xea580c,
-    roughness: 0.4,
-    metalness: 0.1,
+    roughness: 0.44,
+    metalness: 0.08,
   });
   const shoeMat = new THREE.MeshStandardMaterial({
     color: 0xf8fafc,
-    roughness: 0.45,
+    roughness: 0.36,
     metalness: 0.08,
   });
   const kneePadMat = new THREE.MeshStandardMaterial({
     color: 0x1e293b,
-    roughness: 0.85,
+    roughness: 0.9,
     metalness: 0.02,
   });
 
@@ -388,7 +588,19 @@ export function buildAthleteRig(maxAnisotropy: number): AthleteRig {
   pelvis.position.set(0, 0.9, 0);
   root.add(pelvis);
 
-  const pelvisMesh = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.21), shortsMat);
+  const pelvisMesh = new THREE.Mesh(
+    createLatheLimb(
+      [
+        [0.14, -0.08],
+        [0.175, -0.02],
+        [0.168, 0.04],
+        [0.14, 0.085],
+      ],
+      22
+    ),
+    shortsMat
+  );
+  pelvisMesh.scale.set(1.06, 1, 0.74);
   pelvisMesh.castShadow = true;
   pelvis.add(pelvisMesh);
 
@@ -397,59 +609,150 @@ export function buildAthleteRig(maxAnisotropy: number): AthleteRig {
   torso.position.set(0, 0.07, 0);
   pelvis.add(torso);
 
-  const chestMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.145, 0.44, 16), jerseyMat);
-  chestMesh.position.y = 0.22;
+  // Contoured anatomical athletic torso (waist -> ribcage -> shoulders)
+  const chestMesh = new THREE.Mesh(
+    createLatheLimb(
+      [
+        [0.132, 0.0],
+        [0.128, 0.09],
+        [0.156, 0.22],
+        [0.178, 0.34],
+        [0.168, 0.41],
+        [0.092, 0.445],
+      ],
+      24
+    ),
+    jerseyMat
+  );
+  chestMesh.scale.set(1.08, 1, 0.72);
   chestMesh.castShadow = true;
   torso.add(chestMesh);
 
-  const shoulderYoke = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.09, 0.2), jerseyTrimMat);
-  shoulderYoke.position.y = 0.41;
-  shoulderYoke.castShadow = true;
-  torso.add(shoulderYoke);
+  // Sculpted trapezius / shoulder caps
+  const collarbone = new THREE.Mesh(
+    new THREE.CapsuleGeometry(0.07, 0.25, 8, 14),
+    jerseyTrimMat
+  );
+  collarbone.rotation.z = Math.PI / 2;
+  collarbone.position.set(0, 0.395, 0);
+  collarbone.scale.set(0.85, 1, 0.85);
+  collarbone.castShadow = true;
+  torso.add(collarbone);
 
   // Head Pivot
   const head = new THREE.Group();
   head.position.set(0, 0.48, 0);
   torso.add(head);
 
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.09, 12), skinMat);
-  neck.position.y = 0.03;
+  const neck = new THREE.Mesh(
+    createLatheLimb(
+      [
+        [0.062, -0.02],
+        [0.052, 0.04],
+        [0.054, 0.085],
+      ],
+      16
+    ),
+    skinMat
+  );
   head.add(neck);
 
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.115, 20, 16), skinMat);
-  skull.position.y = 0.15;
+  // Oval human cranium + jawline blend
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.108, 22, 18), skinMat);
+  skull.position.set(0, 0.162, 0.005);
+  skull.scale.set(0.92, 1.08, 1.0);
   skull.castShadow = true;
   head.add(skull);
 
+  const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.082, 18, 14), skinMat);
+  jaw.position.set(0, 0.118, -0.02);
+  jaw.scale.set(0.84, 0.92, 0.95);
+  head.add(jaw);
+
+  // Ears
+  [-1, 1].forEach((side) => {
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), skinMat);
+    ear.position.set(side * 0.098, 0.155, 0.01);
+    ear.scale.set(0.45, 1.1, 0.75);
+    head.add(ear);
+  });
+
+  // Subtle Nose Bridge facing -Z
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.015, 0.036, 8), skinMat);
+  nose.position.set(0, 0.152, -0.104);
+  nose.rotation.x = -Math.PI * 0.42;
+  head.add(nose);
+
+  // Eyes & Eyebrows facing -Z
+  [-1, 1].forEach((side) => {
+    const eyeWhite = new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 8), scleraMat);
+    eyeWhite.position.set(side * 0.035, 0.172, -0.093);
+    eyeWhite.scale.set(1.1, 0.75, 0.55);
+    head.add(eyeWhite);
+
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 8, 8), irisMat);
+    pupil.position.set(side * 0.035, 0.172, -0.099);
+    head.add(pupil);
+
+    const brow = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.006, 0.008), hairMat);
+    brow.position.set(side * 0.035, 0.19, -0.095);
+    brow.rotation.z = side * -0.08;
+    head.add(brow);
+  });
+
+  // Natural Hair Cap & Athletic Headband
   const hairCap = new THREE.Mesh(
-    new THREE.SphereGeometry(0.121, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.58),
+    new THREE.SphereGeometry(0.114, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.58),
     hairMat
   );
-  hairCap.position.set(0, 0.16, 0.015);
-  hairCap.rotation.x = -0.25;
+  hairCap.position.set(0, 0.17, 0.014);
+  hairCap.scale.set(0.94, 1.05, 1.02);
+  hairCap.rotation.x = -0.22;
   head.add(hairCap);
 
-  const headband = new THREE.Mesh(new THREE.TorusGeometry(0.118, 0.016, 8, 24), accentMat);
-  headband.rotation.x = Math.PI / 2 - 0.12;
-  headband.position.set(0, 0.19, 0);
+  const headband = new THREE.Mesh(new THREE.TorusGeometry(0.109, 0.013, 10, 26), accentMat);
+  headband.rotation.x = Math.PI / 2 - 0.14;
+  headband.position.set(0, 0.196, 0.002);
+  headband.scale.set(0.94, 1.04, 1);
   head.add(headband);
 
-  const ponytail = new THREE.Mesh(new THREE.ConeGeometry(0.048, 0.22, 12), hairMat);
-  ponytail.position.set(0, 0.14, 0.15);
-  ponytail.rotation.x = Math.PI * 0.72;
+  // Organic curved ponytail using CatmullRomCurve3 + TubeGeometry
+  const ponytailCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 0.18, 0.11),
+    new THREE.Vector3(0, 0.15, 0.165),
+    new THREE.Vector3(0, 0.08, 0.195),
+    new THREE.Vector3(0, 0.0, 0.185),
+  ]);
+  const ponytail = new THREE.Mesh(
+    new THREE.TubeGeometry(ponytailCurve, 12, 0.028, 10, false),
+    hairMat
+  );
+  ponytail.castShadow = true;
   head.add(ponytail);
 
-  // Build Arm helper
+  // Build Sculpted Arm with Articulated Fingers
   const buildArm = (side: -1 | 1) => {
     const shoulder = new THREE.Group();
     shoulder.position.set(side * 0.22, 0.41, 0);
     torso.add(shoulder);
 
-    const shoulderJoint = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), jerseyTrimMat);
-    shoulder.add(shoulderJoint);
+    // Deltoid muscle cap + jersey sleeve
+    const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.056, 14, 12), jerseyTrimMat);
+    deltoid.scale.set(0.95, 1.15, 0.95);
+    shoulder.add(deltoid);
 
-    const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.042, 0.26, 12), skinMat);
-    upperArm.position.y = -0.13;
+    const upperArm = new THREE.Mesh(
+      createLatheLimb(
+        [
+          [0.038, -0.26],
+          [0.043, -0.18],
+          [0.048, -0.09],
+          [0.049, -0.02],
+        ],
+        16
+      ),
+      skinMat
+    );
     upperArm.castShadow = true;
     shoulder.add(upperArm);
 
@@ -457,42 +760,101 @@ export function buildAthleteRig(maxAnisotropy: number): AthleteRig {
     elbow.position.set(0, -0.26, 0);
     shoulder.add(elbow);
 
-    const elbowSphere = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), skinMat);
-    elbow.add(elbowSphere);
+    const elbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.039, 12, 10), skinMat);
+    elbow.add(elbowJoint);
 
-    const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.032, 0.25, 12), skinMat);
-    forearm.position.y = -0.125;
+    // Tapered forearm (muscular near elbow, sleek wrist)
+    const forearm = new THREE.Mesh(
+      createLatheLimb(
+        [
+          [0.028, -0.24],
+          [0.031, -0.17],
+          [0.042, -0.07],
+          [0.039, 0.0],
+        ],
+        16
+      ),
+      skinMat
+    );
     forearm.castShadow = true;
     elbow.add(forearm);
 
-    const wristband = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.045, 12), accentMat);
-    wristband.position.y = -0.22;
+    const wristband = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.033, 0.032, 0.042, 14),
+      accentMat
+    );
+    wristband.position.y = -0.215;
     elbow.add(wristband);
 
-    const hand = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.11, 0.03), skinMat);
-    hand.position.y = -0.295;
-    hand.castShadow = true;
-    elbow.add(hand);
+    // Palm
+    const palm = new THREE.Mesh(
+      new THREE.BoxGeometry(0.058, 0.068, 0.024),
+      skinMat
+    );
+    palm.position.y = -0.275;
+    palm.castShadow = true;
+    elbow.add(palm);
 
-    return { shoulder, elbow };
+    // Thumb angled naturally inward
+    const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.0085, 0.028, 4, 8), skinMat);
+    thumb.position.set(-side * 0.032, -0.268, -0.008);
+    thumb.rotation.z = side * -0.45;
+    elbow.add(thumb);
+
+    // Articulated Fingers Group pivoting from knuckles
+    const fingers = new THREE.Group();
+    fingers.position.set(0, -0.308, 0);
+    elbow.add(fingers);
+
+    const fingerOffsets = [-0.02, -0.007, 0.007, 0.02];
+    const fingerLengths = [0.042, 0.048, 0.044, 0.036];
+    fingerOffsets.forEach((fx, i) => {
+      const f = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.0068, fingerLengths[i], 4, 8),
+        skinMat
+      );
+      f.position.set(fx, -fingerLengths[i] * 0.5 - 0.006, 0);
+      f.castShadow = true;
+      fingers.add(f);
+    });
+
+    return { shoulder, elbow, fingers };
   };
 
   const leftArm = buildArm(-1);
   const rightArm = buildArm(1);
 
-  // Build Leg helper
+  // Build Sculpted Leg with Contoured Kneepad & Athletic Sneaker
   const buildLeg = (side: -1 | 1) => {
     const hip = new THREE.Group();
     hip.position.set(side * 0.1, -0.04, 0);
     pelvis.add(hip);
 
-    const shortsLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.068, 0.16, 12), shortsMat);
-    shortsLeg.position.y = -0.07;
+    const shortsLeg = new THREE.Mesh(
+      createLatheLimb(
+        [
+          [0.066, -0.14],
+          [0.075, -0.06],
+          [0.08, 0.01],
+        ],
+        16
+      ),
+      shortsMat
+    );
     shortsLeg.castShadow = true;
     hip.add(shortsLeg);
 
-    const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.055, 0.28, 12), skinMat);
-    thigh.position.y = -0.25;
+    const thigh = new THREE.Mesh(
+      createLatheLimb(
+        [
+          [0.052, -0.39],
+          [0.058, -0.28],
+          [0.068, -0.13],
+        ],
+        16
+      ),
+      skinMat
+    );
     thigh.castShadow = true;
     hip.add(thigh);
 
@@ -500,26 +862,54 @@ export function buildAthleteRig(maxAnisotropy: number): AthleteRig {
     knee.position.set(0, -0.4, 0);
     hip.add(knee);
 
-    const kneePad = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.056, 0.11, 12), kneePadMat);
+    const kneePad = new THREE.Mesh(
+      createLatheLimb(
+        [
+          [0.053, -0.055],
+          [0.061, 0.0],
+          [0.054, 0.055],
+        ],
+        16
+      ),
+      kneePadMat
+    );
     kneePad.castShadow = true;
     knee.add(kneePad);
 
-    const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.04, 0.34, 12), skinMat);
-    calf.position.y = -0.19;
+    const calf = new THREE.Mesh(
+      createLatheLimb(
+        [
+          [0.034, -0.35],
+          [0.042, -0.25],
+          [0.055, -0.14],
+          [0.048, -0.05],
+        ],
+        16
+      ),
+      skinMat
+    );
     calf.castShadow = true;
     knee.add(calf);
 
-    const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.043, 0.041, 0.11, 12), shoeMat);
-    sock.position.y = -0.36;
+    const sock = new THREE.Mesh(
+      createLatheLimb(
+        [
+          [0.036, -0.42],
+          [0.037, -0.32],
+        ],
+        14
+      ),
+      shoeMat
+    );
     knee.add(sock);
 
-    const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.075, 0.21), shoeMat);
-    shoe.position.set(0, -0.43, -0.035);
-    shoe.castShadow = true;
-    knee.add(shoe);
+    const sneaker = new THREE.Mesh(createSneakerGeometry(), shoeMat);
+    sneaker.position.set(0, -0.425, -0.025);
+    sneaker.castShadow = true;
+    knee.add(sneaker);
 
-    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.025, 0.22), accentMat);
-    sole.position.set(0, -0.46, -0.035);
+    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.096, 0.018, 0.22), accentMat);
+    sole.position.set(0, -0.463, -0.025);
     knee.add(sole);
 
     return { hip, knee };
@@ -535,8 +925,10 @@ export function buildAthleteRig(maxAnisotropy: number): AthleteRig {
     head,
     leftShoulder: leftArm.shoulder,
     leftElbow: leftArm.elbow,
+    leftFingers: leftArm.fingers,
     rightShoulder: rightArm.shoulder,
     rightElbow: rightArm.elbow,
+    rightFingers: rightArm.fingers,
     leftHip: leftLeg.hip,
     leftKnee: leftLeg.knee,
     rightHip: rightLeg.hip,
@@ -545,17 +937,18 @@ export function buildAthleteRig(maxAnisotropy: number): AthleteRig {
   };
 }
 
-export function applyPoseToAthlete(rig: AthleteRig, pose: AnimationFramePose): void {
-  const j = pose.joints;
+function applyJointAnglesToRig(rig: AthleteRig, j: JointAngles): void {
   rig.pelvis.position.set(0, 0.9 + j.pelvisY, j.pelvisZ);
   rig.torso.rotation.set(j.torsoPitch, j.torsoYaw, 0);
   rig.head.rotation.set(j.headPitch, 0, 0);
 
   rig.leftShoulder.rotation.set(j.leftShoulderX, 0, j.leftShoulderZ);
   rig.leftElbow.rotation.set(j.leftElbowX, 0, 0);
+  rig.leftFingers.rotation.set(j.fingerCurl * 1.15, 0, 0);
 
   rig.rightShoulder.rotation.set(j.rightShoulderX, 0, j.rightShoulderZ);
   rig.rightElbow.rotation.set(j.rightElbowX, 0, 0);
+  rig.rightFingers.rotation.set(j.fingerCurl * 1.15, 0, 0);
 
   rig.leftHip.rotation.set(j.leftHipX, 0, 0);
   rig.leftKnee.rotation.set(j.leftKneeX, 0, 0);
@@ -570,4 +963,22 @@ export function applyPoseToAthlete(rig: AthleteRig, pose: AnimationFramePose): v
   rig.contactShadow.scale.set(shadowScale, shadowScale, 1);
   (rig.contactShadow.material as THREE.MeshBasicMaterial).opacity =
     0.38 * shadowScale;
+}
+
+export function applyPoseToAthlete(
+  rig: AthleteRig,
+  pose: AnimationFramePose,
+  partnerRig?: AthleteRig
+): void {
+  rig.root.position.set(pose.mainX, 0, 0);
+  applyJointAnglesToRig(rig, pose.joints);
+
+  if (partnerRig) {
+    partnerRig.root.visible = pose.partner.visible;
+    if (pose.partner.visible) {
+      partnerRig.root.position.set(pose.partner.x, 0, pose.partner.z);
+      partnerRig.root.rotation.y = pose.partner.facingYaw;
+      applyJointAnglesToRig(partnerRig, pose.partner.joints);
+    }
+  }
 }
