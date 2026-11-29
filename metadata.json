@@ -1,0 +1,6 @@
+{
+  "name": "VoliLab 8 — Media Pembelajaran Interaktif Bola Voli",
+  "description": "Media Pembelajaran Interaktif (MPI) PJOK Kelas 8 materi permainan bola voli dengan visual interaktif, simulasi lapangan, animasi teknik dasar 3D, dan kuis evaluasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
